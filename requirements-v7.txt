@@ -1,0 +1,7 @@
+numpy>=2.0
+rasterio>=1.4
+opencv-python>=4.10
+shapely>=2.0
+trimesh>=4.8
+manifold3d>=3.3
+affine>=2.4

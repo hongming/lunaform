@@ -218,3 +218,35 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LunaForm local data, build outputs, and signing secrets
+.DS_Store
+.venv-gui/
+.venv*/
+.pytest_cache/
+.dem_cropper_cache/
+.stl_preview_cache/
+*.tif
+*.tiff
+*.stl
+*.3mf
+*.app/
+*.dmg
+*.zip
+*.sha256
+*.p12
+*.pfx
+*.p8
+*.cer
+*.certSigningRequest
+*.key
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+notarization*/
+output*/
+validation*/
+research*/
+debug_stl/
+sample_data/
