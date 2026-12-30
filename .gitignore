@@ -250,3 +250,8 @@ validation*/
 research*/
 debug_stl/
 sample_data/
+
+# Keep the PyInstaller project file and the README sample files in Git
+!LunarDEMCropper.spec
+!docs/examples/*.tif
+!docs/examples/*.stl

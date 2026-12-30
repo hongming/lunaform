@@ -10,6 +10,13 @@ from pathlib import Path
 DEFAULTS: dict[str, object] = {
     "language": "zh",
     "show_welcome": True,
+    "lunar_labels_enabled": True,
+    "lunar_label_density": "standard",
+    "lunar_label_classes": [
+        "crater", "basin", "mare", "seas", "mons", "linear", "special",
+    ],
+    "lunar_label_satellites": True,
+    "lunar_label_satellite_short": False,
     "model_size_mm": 200.0,
     "relief_height_mm": 15.0,
     "mesh_quality": "balanced",

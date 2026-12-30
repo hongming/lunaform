@@ -33,6 +33,20 @@ from .about import show_about
 from .window_layout import safe_window_geometry
 from .preferences import load_preferences, save_preferences
 from .i18n import tr
+from .lunar_labels import (
+    CLASS_COLORS,
+    DEFAULT_CLASSES,
+    DEFAULT_DENSITY,
+    FEATURE_CLASSES,
+    class_label,
+    feature_full_name,
+    features_in_selection,
+    format_coordinates,
+    label_text,
+    normalise_classes,
+    normalise_density,
+    search_catalogue,
+)
 from .workflow import show_global_progress
 from .stl_viewer import StlViewer
 from .welcome import WelcomeWindow
@@ -48,6 +62,18 @@ class LunarDemCropperApp(ctk.CTk):
         ctk.set_default_color_theme("blue")
         self.preferences = load_preferences()
         self.language = str(self.preferences.get("language", "zh"))
+        self._labels_enabled = bool(self.preferences.get("lunar_labels_enabled", True))
+        self._label_density = normalise_density(
+            self.preferences.get("lunar_label_density", DEFAULT_DENSITY))
+        self._label_classes = normalise_classes(
+            self.preferences.get("lunar_label_classes"))
+        self._label_satellites = bool(
+            self.preferences.get("lunar_label_satellites", True))
+        self._label_satellite_short = bool(
+            self.preferences.get("lunar_label_satellite_short", False))
+        self._search_after_id = None
+        self._label_search_matches: list = []
+        self._label_search_last = ""
         self.title(tr(self.language, "app_name"))
         self.update_idletasks()
         width, height, x, y = safe_window_geometry(
@@ -69,6 +95,7 @@ class LunarDemCropperApp(ctk.CTk):
 
         self._build_ui()
         self._bind_shortcuts()
+        self.after(250, self._poll_label_search)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         if sys.platform == "darwin":
             self.createcommand("::tk::mac::Quit", self._on_close)
@@ -205,6 +232,7 @@ class LunarDemCropperApp(ctk.CTk):
         inspector.grid_columnconfigure(0, weight=1)
         inspector.grid_rowconfigure(0, weight=1)
         sidebar = ctk.CTkScrollableFrame(inspector, width=290, height=1, corner_radius=0)
+        self._sidebar = sidebar
         sidebar.grid(row=0, column=0, sticky="nsew")
         sidebar.grid_columnconfigure(0, weight=1)
         actions = ctk.CTkFrame(inspector, corner_radius=0, fg_color="transparent")
@@ -266,6 +294,144 @@ class LunarDemCropperApp(ctk.CTk):
         self.selection_settings_status = ctk.CTkLabel(shape_controls, text=tr(self.language, "rotation_hint"),
             wraplength=260, justify="left", anchor="w", font=ctk.CTkFont(size=11))
         self.selection_settings_status.grid(row=4, column=0, columnspan=2, sticky="ew", pady=(5, 0))
+        self.labels_switch = ctk.CTkSwitch(
+            map_controls, text=tr(self.language, "map_feature_labels"),
+            command=self._toggle_feature_labels,
+        )
+        if self._labels_enabled:
+            self.labels_switch.select()
+        else:
+            self.labels_switch.deselect()
+        self.labels_switch.grid(row=5, column=0, sticky="w", pady=(10, 0))
+        ctk.CTkLabel(
+            map_controls, text=tr(self.language, "label_density_title"), anchor="w",
+            font=ctk.CTkFont(size=12),
+        ).grid(row=6, column=0, sticky="ew", pady=(8, 0))
+        self._density_values = {
+            tr(self.language, f"label_density_{key}"): key
+            for key in ("compact", "standard", "detailed")
+        }
+        self.label_density_switch = ctk.CTkSegmentedButton(
+            map_controls, values=list(self._density_values),
+            command=self._change_label_density,
+        )
+        self.label_density_switch.set(
+            tr(self.language, f"label_density_{self._label_density}"))
+        self.label_density_switch.grid(row=7, column=0, sticky="ew", pady=(4, 0))
+        self._label_classes_visible = False
+        self.label_classes_button = ctk.CTkButton(
+            map_controls, text=self._classes_toggle_text(False), height=28,
+            fg_color="transparent", border_width=1,
+            command=self._toggle_class_panel,
+        )
+        self.label_classes_button.grid(row=8, column=0, sticky="ew", pady=(6, 0))
+        self.label_classes_panel = ctk.CTkFrame(
+            map_controls, fg_color=("gray86", "gray20"), corner_radius=8)
+        self.label_classes_panel.grid(row=9, column=0, sticky="ew", pady=(4, 0))
+        self.label_classes_panel.grid_columnconfigure((0, 1), weight=1)
+        self._label_class_vars: dict[str, Any] = {}
+        for index, key in enumerate(FEATURE_CLASSES):
+            row, column = divmod(index, 2)
+            cell = ctk.CTkFrame(self.label_classes_panel, fg_color="transparent")
+            cell.grid(row=row, column=column, sticky="w", padx=(6, 2), pady=3)
+            ctk.CTkLabel(
+                cell, text="●", text_color=CLASS_COLORS[key], width=12,
+                font=ctk.CTkFont(size=13),
+            ).pack(side="left")
+            variable = ctk.BooleanVar(value=key in self._label_classes)
+            ctk.CTkCheckBox(
+                cell, text=tr(self.language, f"label_class_{key}"),
+                variable=variable, command=self._change_label_class,
+                checkbox_width=17, checkbox_height=17, width=104,
+                font=ctk.CTkFont(size=12),
+            ).pack(side="left", padx=(0, 2))
+            self._label_class_vars[key] = variable
+        class_actions = ctk.CTkFrame(self.label_classes_panel, fg_color="transparent")
+        class_actions.grid(row=4, column=0, columnspan=2, sticky="ew", padx=6, pady=(4, 2))
+        class_actions.grid_columnconfigure((0, 1), weight=1)
+        ctk.CTkButton(
+            class_actions, text=tr(self.language, "label_classes_all"), height=26,
+            fg_color="transparent", border_width=1,
+            command=self._select_all_label_classes,
+        ).grid(row=0, column=0, sticky="ew", padx=(0, 3))
+        ctk.CTkButton(
+            class_actions, text=tr(self.language, "label_classes_reset"), height=26,
+            fg_color="transparent", border_width=1,
+            command=self._reset_label_classes,
+        ).grid(row=0, column=1, sticky="ew", padx=(3, 0))
+        ctk.CTkLabel(
+            self.label_classes_panel, text=tr(self.language, "label_classes_hint"),
+            anchor="w", justify="left", wraplength=236,
+            font=ctk.CTkFont(size=10), text_color=("#4F6478", "#91B8DA"),
+        ).grid(row=5, column=0, columnspan=2, sticky="ew", padx=8, pady=(0, 4))
+        self._label_satellites_var = ctk.BooleanVar(value=self._label_satellites)
+        ctk.CTkCheckBox(
+            self.label_classes_panel, text=tr(self.language, "label_satellites"),
+            variable=self._label_satellites_var,
+            command=self._change_label_satellites,
+            checkbox_width=17, checkbox_height=17,
+            font=ctk.CTkFont(size=12),
+        ).grid(row=6, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 2))
+        self._label_satellite_short_var = ctk.BooleanVar(
+            value=self._label_satellite_short)
+        ctk.CTkCheckBox(
+            self.label_classes_panel, text=tr(self.language, "label_satellite_short"),
+            variable=self._label_satellite_short_var,
+            command=self._change_label_satellite_short,
+            checkbox_width=17, checkbox_height=17,
+            font=ctk.CTkFont(size=12),
+        ).grid(row=7, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 6))
+        self.label_classes_panel.grid_remove()
+
+        search_frame = ctk.CTkFrame(map_controls, fg_color="transparent")
+        search_frame.grid(row=10, column=0, sticky="ew", pady=(8, 0))
+        search_frame.grid_columnconfigure(0, weight=1)
+        self.label_search_entry = ctk.CTkEntry(
+            search_frame, placeholder_text=tr(self.language, "label_search_placeholder"),
+            height=30,
+        )
+        self.label_search_entry.grid(row=0, column=0, sticky="ew")
+        self.label_search_entry.bind("<KeyPress>", self._on_label_search_key)
+        self.label_search_entry.bind("<KeyRelease>", self._on_label_search_key)
+        self.label_search_entry.bind("<Return>", self._accept_label_search)
+        self.label_search_entry.bind("<KP_Enter>", self._accept_label_search)
+        self.label_search_entry.bind("<Escape>", lambda _event: self._clear_label_search())
+        ctk.CTkButton(
+            search_frame, text=tr(self.language, "label_search_clear"),
+            width=46, height=30, fg_color="transparent", border_width=1,
+            command=self._clear_label_search,
+        ).grid(row=0, column=1, padx=(4, 0))
+        self.label_search_results = ctk.CTkFrame(
+            map_controls, fg_color=("gray86", "gray20"), corner_radius=8)
+        self.label_search_results.grid(row=11, column=0, sticky="ew", pady=(4, 0))
+        self.label_search_results.grid_columnconfigure(0, weight=1)
+        self.label_search_results.grid_remove()
+        self.label_target_bar = ctk.CTkFrame(
+            map_controls, fg_color=("gray86", "gray20"), corner_radius=8)
+        self.label_target_bar.grid(row=12, column=0, sticky="ew", pady=(4, 0))
+        self.label_target_bar.grid_columnconfigure(0, weight=1)
+        self.label_target_name = ctk.CTkLabel(
+            self.label_target_bar, text="", anchor="w", justify="left", wraplength=156,
+            font=ctk.CTkFont(size=12, weight="bold"),
+        )
+        self.label_target_name.grid(row=0, column=0, sticky="ew", padx=(8, 4), pady=(6, 0))
+        self.label_target_meta = ctk.CTkLabel(
+            self.label_target_bar, text="", anchor="w", justify="left", wraplength=156,
+            font=ctk.CTkFont(size=10), text_color=("#4F6478", "#91B8DA"),
+        )
+        self.label_target_meta.grid(row=1, column=0, sticky="ew", padx=(8, 4), pady=(0, 6))
+        ctk.CTkButton(
+            self.label_target_bar, text=tr(self.language, "label_target_clear"),
+            width=80, height=28, fg_color="transparent", border_width=1,
+            command=self._clear_label_target,
+        ).grid(row=0, column=1, rowspan=2, padx=(4, 6), pady=6)
+        self.label_target_bar.grid_remove()
+        self.canvas.labels_enabled = self._labels_enabled
+        self.canvas.label_language = self.language
+        self.canvas.label_density = self._label_density
+        self.canvas.label_classes = set(self._label_classes)
+        self.canvas.label_satellites = self._label_satellites
+        self.canvas.label_satellite_short = self._label_satellite_short
         self.canvas.selection_point_mapper = self._map_selection_points
         self.canvas.selection_point_unmapper = self._unmap_selection_points
         self.canvas.selection_angle_changed = self._rotate_selection_pointer
@@ -288,6 +454,15 @@ class LunarDemCropperApp(ctk.CTk):
         self.crop_details.grid_columnconfigure(0, weight=1)
         self.pixel_value = self._detail_row(self.crop_details, 0, tr(self.language, "pixel_window"))
         self.bounds_value = self._detail_row(self.crop_details, 1, tr(self.language, "bounds"))
+        ctk.CTkLabel(
+            self.crop_details, text=tr(self.language, "selection_features_title"),
+            anchor="w", font=ctk.CTkFont(size=12),
+        ).grid(row=2, column=0, sticky="ew", padx=22, pady=(6, 0))
+        self.selection_features_label = ctk.CTkLabel(
+            self.crop_details, text="", anchor="w", justify="left", wraplength=260,
+            font=ctk.CTkFont(size=12),
+        )
+        self.selection_features_label.grid(row=3, column=0, sticky="ew", padx=22, pady=(2, 8))
         self.crop_details.grid_remove()
         ctk.CTkButton(sidebar, text=tr(self.language, "details"), fg_color="transparent", border_width=1,
                       command=lambda: self._toggle_details(self.crop_details)).grid(row=5, column=0, sticky="ew", padx=22, pady=6)
@@ -840,6 +1015,196 @@ class LunarDemCropperApp(ctk.CTk):
         else:
             self.review_readiness.configure(text_color=("#1D1F23", "#F2F3F5"))
 
+    def _store_preference(self, **updates: Any) -> None:
+        self.preferences = load_preferences()
+        self.preferences.update(updates)
+        try:
+            save_preferences(self.preferences)
+        except OSError:
+            pass
+
+    def _toggle_feature_labels(self) -> None:
+        enabled = bool(self.labels_switch.get())
+        self._labels_enabled = enabled
+        self.canvas.set_labels_enabled(enabled)
+        self._store_preference(lunar_labels_enabled=enabled)
+
+    def _change_label_density(self, value: str) -> None:
+        key = self._density_values.get(value)
+        if key is None or key == self._label_density:
+            return
+        self._label_density = key
+        self.canvas.set_label_density(key)
+        self._store_preference(lunar_label_density=key)
+
+    def _classes_toggle_text(self, expanded: bool) -> str:
+        return f"{tr(self.language, 'label_classes_toggle')} {'▴' if expanded else '▾'}"
+
+    def _toggle_class_panel(self) -> None:
+        self._label_classes_visible = not self._label_classes_visible
+        if self._label_classes_visible:
+            self.label_classes_panel.grid()
+        else:
+            self.label_classes_panel.grid_remove()
+        self.label_classes_button.configure(
+            text=self._classes_toggle_text(self._label_classes_visible))
+
+    def _change_label_class(self) -> None:
+        selected = {
+            key for key, variable in self._label_class_vars.items() if variable.get()
+        }
+        self._apply_label_classes(selected, save=True)
+
+    def _apply_label_classes(self, selected: set[str], *, save: bool) -> None:
+        self._label_classes = set(selected)
+        self.canvas.set_label_classes(self._label_classes)
+        if save:
+            self._store_preference(
+                lunar_label_classes=[k for k in FEATURE_CLASSES if k in self._label_classes])
+
+    def _select_all_label_classes(self) -> None:
+        for variable in self._label_class_vars.values():
+            variable.set(True)
+        self._apply_label_classes(set(FEATURE_CLASSES), save=True)
+
+    def _reset_label_classes(self) -> None:
+        for key, variable in self._label_class_vars.items():
+            variable.set(key in DEFAULT_CLASSES)
+        self._apply_label_classes(set(DEFAULT_CLASSES), save=True)
+
+    def _change_label_satellites(self) -> None:
+        enabled = bool(self._label_satellites_var.get())
+        self._label_satellites = enabled
+        self.canvas.set_label_satellites(enabled)
+        self._store_preference(lunar_label_satellites=enabled)
+
+    def _change_label_satellite_short(self) -> None:
+        short = bool(self._label_satellite_short_var.get())
+        self._label_satellite_short = short
+        self.canvas.set_label_satellite_short(short)
+        self._store_preference(lunar_label_satellite_short=short)
+
+    def _poll_label_search(self) -> None:
+        """Catch IME/paste updates that do not deliver Tk Key events."""
+        if self._closing:
+            return
+        try:
+            current = self.label_search_entry.get()
+        except Exception:
+            current = self._label_search_last
+        if current != self._label_search_last:
+            self._label_search_last = current
+            self._on_label_search_key()
+        self.after(250, self._poll_label_search)
+
+    def _on_label_search_key(self, event=None) -> None:
+        if event is not None and event.keysym in ("Return", "Escape", "Up", "Down"):
+            return
+        if self._search_after_id is not None:
+            try:
+                self.after_cancel(self._search_after_id)
+            except Exception:
+                pass
+        self._search_after_id = self.after(150, self._run_label_search)
+
+    def _run_label_search(self) -> None:
+        self._search_after_id = None
+        query = self.label_search_entry.get().strip()
+        if not query:
+            self._label_search_matches = []
+            self._hide_label_search_results()
+            return
+        matches = search_catalogue(query, self.language, limit=6)
+        self._label_search_matches = matches
+        for child in self.label_search_results.winfo_children():
+            child.destroy()
+        if not matches:
+            ctk.CTkLabel(
+                self.label_search_results,
+                text=tr(self.language, "label_search_empty"),
+                anchor="w", font=ctk.CTkFont(size=12),
+            ).grid(row=0, column=0, sticky="ew", padx=8, pady=6)
+        else:
+            for row, feature in enumerate(matches):
+                text = (
+                    f"{feature_full_name(feature, self.language)}\n"
+                    f"{class_label(feature, self.language)} · "
+                    f"{feature.diameter_km:.4g} km"
+                )
+                ctk.CTkButton(
+                    self.label_search_results, text=text, height=42, anchor="w",
+                    fg_color="transparent", hover_color=("gray78", "gray28"),
+                    text_color=("#1D1F23", "#F2F3F5"),
+                    font=ctk.CTkFont(size=12), corner_radius=6,
+                    command=lambda item=feature: self._select_search_result(item),
+                ).grid(row=row, column=0, sticky="ew", padx=3, pady=1)
+        self.label_search_results.grid()
+        self.after_idle(lambda: self._scroll_into_view(self.label_search_results))
+
+    def _scroll_into_view(self, widget) -> None:
+        """Keep search results/target bar visible inside the scrollable sidebar."""
+        try:
+            canvas = self._sidebar._parent_canvas
+            self.update_idletasks()
+            bottom = widget.winfo_rooty() - canvas.winfo_rooty() + widget.winfo_height()
+            overflow = bottom - canvas.winfo_height() + 12
+            if overflow <= 0:
+                return
+            top, _bottom = canvas.yview()
+            content_height = max(1, self._sidebar.winfo_height())
+            canvas.yview_moveto(min(1.0, top + overflow / content_height))
+        except Exception:
+            pass
+
+    def _hide_label_search_results(self) -> None:
+        if hasattr(self, "label_search_results"):
+            self.label_search_results.grid_remove()
+
+    def _accept_label_search(self, event=None):
+        if self._label_search_matches:
+            self._select_search_result(self._label_search_matches[0])
+        return "break"
+
+    def _select_search_result(self, feature) -> None:
+        self._hide_label_search_results()
+        self._label_search_matches = []
+        self.label_search_entry.delete(0, "end")
+        self._label_search_last = ""
+        self.canvas.set_search_target(feature)
+        if not self.canvas.focus_feature(feature):
+            self._set_status(tr(self.language, "label_search_not_in_dem"))
+        self._show_label_target(feature)
+
+    def _show_label_target(self, feature) -> None:
+        self.label_target_name.configure(
+            text=feature_full_name(feature, self.language))
+        self.label_target_meta.configure(
+            text=tr(self.language, "label_target_meta").format(
+                klass=class_label(feature, self.language),
+                diameter=f"{feature.diameter_km:.4g}",
+                coordinates=format_coordinates(feature.lon, feature.lat),
+            )
+        )
+        self.label_target_bar.grid()
+        self.after_idle(lambda: self._scroll_into_view(self.label_target_bar))
+
+    def _clear_label_target(self) -> None:
+        self.canvas.set_search_target(None)
+        self.label_target_bar.grid_remove()
+
+    def _clear_label_search(self) -> None:
+        if self._search_after_id is not None:
+            try:
+                self.after_cancel(self._search_after_id)
+            except Exception:
+                pass
+            self._search_after_id = None
+        self._label_search_matches = []
+        self._label_search_last = ""
+        self.label_search_entry.delete(0, "end")
+        self._hide_label_search_results()
+        self._clear_label_target()
+
     def _change_language(self, value: str) -> None:
         language = "zh" if value == "中文" else "en"
         self.preferences = load_preferences()
@@ -935,6 +1300,9 @@ class LunarDemCropperApp(ctk.CTk):
         self.selection_summary = None
         self.canvas.clear_basemap()
         self.canvas.clear_selection()
+        if hasattr(self, "label_target_bar"):
+            self._clear_label_target()
+            self._hide_label_search_results()
         self.basemap_status.configure(text=tr(self.language, "basemap_hint"))
         self.file_label.configure(text=source.name)
         self.selection_checks.grid_remove()
@@ -961,6 +1329,8 @@ class LunarDemCropperApp(ctk.CTk):
         if selection is None or self.preview is None:
             self.selection_summary = None
             self._clear_details()
+            if hasattr(self, "selection_features_label"):
+                self.selection_features_label.configure(text="")
             self._update_export_state()
             return
         try:
@@ -973,6 +1343,8 @@ class LunarDemCropperApp(ctk.CTk):
         except ValueError:
             self.selection_summary = None
             self._clear_details()
+            if hasattr(self, "selection_features_label"):
+                self.selection_features_label.configure(text="")
             self._update_export_state()
             return
         self.selection_summary = summary
@@ -992,7 +1364,39 @@ class LunarDemCropperApp(ctk.CTk):
         except ValueError as error:
             self.selection_summary = None
             self.selection_settings_status.configure(text=str(error))
+        if hasattr(self, "selection_features_label"):
+            self._update_selection_features(selection)
         self._update_export_state()
+
+    def _update_selection_features(self, selection) -> None:
+        if selection is None or self.preview is None or self.selection_summary is None:
+            self.selection_features_label.configure(text="")
+            return
+        projected = self.canvas.ensure_lunar_projection()
+        if not projected:
+            self.selection_features_label.configure(
+                text=tr(self.language, "selection_features_none"))
+            return
+        try:
+            result = features_in_selection(
+                projected, selection, shape=self._shape, limit=6)
+        except Exception:
+            self.selection_features_label.configure(text="")
+            return
+        if not result.total:
+            text = tr(self.language, "selection_features_none")
+        else:
+            lines = [
+                f"• {label_text(feature, self.language)} · "
+                f"{class_label(feature, self.language)} · "
+                f"{feature.diameter_km:.4g} km"
+                for feature in result.features
+            ]
+            if result.total > len(result.features):
+                lines.append(tr(self.language, "selection_features_more").format(
+                    count=result.total - len(result.features)))
+            text = "\n".join(lines)
+        self.selection_features_label.configure(text=text)
 
     def _region_spec(self, selection=None):
         if self.preview is None or (selection or self.canvas.selection) is None:
@@ -1234,6 +1638,8 @@ class LunarDemCropperApp(ctk.CTk):
             self.output_value,
         ):
             label.configure(text="—")
+        if hasattr(self, "selection_features_label"):
+            self.selection_features_label.configure(text="")
 
     def _set_status(self, message: str) -> None:
         self.flow_status.configure(text=message)

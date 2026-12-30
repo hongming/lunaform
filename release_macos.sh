@@ -4,11 +4,11 @@ set -euo pipefail
 project_dir="${0:A:h}"
 cd "$project_dir"
 
-version="3.0.0_Preview29"
+version="3.0.0_Preview30"
 app="dist/月面模型.app"
 dmg="dist/LunaForm_${version}_arm64.dmg"
 identity="${DEVELOPER_ID_APPLICATION:-}"
-notary_profile="${NOTARYTOOL_PROFILE:-LunaForm-Notary}"
+notary_profile="${NOTARYTOOL_PROFILE:-LunarDEMCropper}"
 logs="dist/notarization-${version}"
 
 # Fail before rebuilding the current test app if release credentials are absent.

@@ -5,6 +5,9 @@ project_dir="${0:A:h}"
 cd "$project_dir"
 
 gui_python="$project_dir/.venv-gui/bin/python"
+if [[ ! -x "$gui_python" && -x "$project_dir/../../.venv-gui/bin/python" ]]; then
+  gui_python="$project_dir/../../.venv-gui/bin/python"
+fi
 export PYINSTALLER_CONFIG_DIR="$project_dir/build/pyinstaller-config"
 if [[ ! -x "$gui_python" ]]; then
   print -u2 "Missing GUI environment: $gui_python"
@@ -19,4 +22,4 @@ fi
 
 print "Built: $project_dir/dist/月面模型.app"
 print "Optional DMG command:"
-print "hdiutil create -volname '月面模型' -srcfolder 'dist/月面模型.app' -ov -format UDZO 'dist/LunaForm_3.0.0_Preview29_arm64.dmg'"
+print "hdiutil create -volname '月面模型' -srcfolder 'dist/月面模型.app' -ov -format UDZO 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'"

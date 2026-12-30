@@ -20,12 +20,19 @@ LunaForm 自有源码采用仓库根目录的 [MIT License](LICENSE)。依赖包
 | Python / Tcl / Tk | 运行环境提供 | PSF 及 Tcl/Tk 各自许可 | https://www.python.org/ / https://www.tcl-lang.org/ |
 | PyInstaller（构建工具） | 6.22.0 | GPL-2.0-or-later，含适用的 bootloader 例外 | https://pyinstaller.org/ |
 | pytest（开发工具） | 9.0.3 | MIT | https://pytest.org/ |
+| Tsukikage 月貌标注目录与 V5.1 环形山标注校准 | 1.8.3 (f94797e) | MIT License（Copyright (c) 2026 10deg）；IAU 行星命名数据为公有领域（USGS Astrogeology） | https://github.com/10deg/Tsukikage |
 
 ## 原始许可证文本
 
 [licenses/README.md](licenses/README.md) 索引了 25 个已安装发行包的原始许可/版权文本，包括传递依赖与构建工具。OpenCV 第三方声明、Shapely 的 GEOS 许可、GDAL 文本以及 NumPy 捆绑组件许可均保留在相应子目录。这些文件按原文复制，不替代上游发行包的全部条款，也不代表仓库包含那些项目的源码或二进制。
 
 源码安装通过 pip 获取依赖。自建/分发 App 时应保留这些许可文本，并核对实际 Python、Tk、二进制轮子及其他捆绑组件随包提供的许可；必要的上游源码和版权说明以对应版本项目及发行包为准。许可证文本快照不是二进制依赖的替代品。
+
+## Tsukikage 标注数据
+
+`dem_cropper/lunar_data/` 下的月貌名称、校准后的环形山显示中心和月海轮廓数据改编自
+Tsukikage，采用 MIT License；许可原文随数据保存在
+`dem_cropper/lunar_data/LICENSE-Tsukikage.txt`。
 
 ## 月球数据与 Logo
 

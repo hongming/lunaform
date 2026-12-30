@@ -14,7 +14,7 @@ GitHub 会按标签提供源码下载，不需要把 App 文件夹提交进源�
 
 ## 本地构建
 
-按 README 创建 `.venv-gui` 并安装依赖，然后运行：
+按 [开发指南](../DEVELOPMENT.md) 创建 `.venv-gui` 并安装 `requirements-macos-py313.lock`（或 `requirements-dev.txt`），然后运行：
 
 ```sh
 ./build_macos_app.sh
@@ -76,17 +76,17 @@ xcrun notarytool info 'SUBMISSION_ID' --keychain-profile 'LunaForm-Notary'
 若脚本在 DMG 已被接受后中断，可针对已有且未被修改的产物补做：
 
 ```sh
-xcrun stapler staple 'dist/LunaForm_3.0.0_Preview29_arm64.dmg'
-xcrun stapler validate 'dist/LunaForm_3.0.0_Preview29_arm64.dmg'
-spctl --assess --type open --context context:primary-signature --verbose=2 'dist/LunaForm_3.0.0_Preview29_arm64.dmg'
-hdiutil verify 'dist/LunaForm_3.0.0_Preview29_arm64.dmg'
+xcrun stapler staple 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'
+xcrun stapler validate 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'
+spctl --assess --type open --context context:primary-signature --verbose=2 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'
+hdiutil verify 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'
 ```
 
 最后生成与分发文件同名的校验文件（版本变化时替换文件名）：
 
 ```sh
 cd dist
-shasum -a 256 LunaForm_3.0.0_Preview29_arm64.dmg > LunaForm_3.0.0_Preview29_arm64.dmg.sha256
+shasum -a 256 LunaForm_3.0.0_Preview30_arm64.dmg > LunaForm_3.0.0_Preview30_arm64.dmg.sha256
 ```
 
 不要在正式签名之后修改 App 内部文件。重新构建或改变资源后，需要重新走签名与公证流程。在无开发环境的另一台 Mac 上从下载的 DMG 安装并测试，再对外发布。
