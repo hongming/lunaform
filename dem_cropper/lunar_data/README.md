@@ -1,6 +1,6 @@
 # 月面地貌标注数据
 
-本目录的数据来自 Tsukikage（https://github.com/10deg/Tsukikage，MIT License，见 `LICENSE-Tsukikage.txt`），用于在 LunaForm 的月面预览上叠加地貌名称与轮廓：
+本目录的数据来自 Tsukikage（https://github.com/10deg/Tsukikage，MIT License，见 `LICENSE-Tsukikage.txt`），用于在 LunarForm 的月面预览上叠加地貌名称与轮廓：
 
 | 文件 | 来源 | 说明 |
 |---|---|---|

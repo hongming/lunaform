@@ -42,4 +42,4 @@ GUI 测试需要可显示窗口的 macOS 桌面会话，执行时会短暂打开
 
 项目采用 MIT License，第三方代码需保留其原有许可。新增或升级依赖时，更新固定版本记录、[第三方声明](THIRD_PARTY_NOTICES.md) 和对应的上游许可证快照，不能将依赖的不同许可证改写为 MIT。
 
-问题和建议可提交到 https://github.com/hongming/lunaform/issues ，或联系 hongming@gmail.com。
+问题和建议可提交到 https://github.com/hongming/lunarform/issues ，或联系 hongming@gmail.com。

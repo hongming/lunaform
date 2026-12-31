@@ -4,11 +4,11 @@ set -euo pipefail
 project_dir="${0:A:h}"
 cd "$project_dir"
 
-version="3.0.0_Preview30"
+version="3.0.0_Preview31"
 app="dist/月面模型.app"
-dmg="dist/LunaForm_${version}_arm64.dmg"
+dmg="dist/LunarForm_${version}_arm64.dmg"
 identity="${DEVELOPER_ID_APPLICATION:-}"
-notary_profile="${NOTARYTOOL_PROFILE:-LunarDEMCropper}"
+notary_profile="${NOTARYTOOL_PROFILE:-LunarForm-Notary}"
 logs="dist/notarization-${version}"
 
 # Fail before rebuilding the current test app if release credentials are absent.
@@ -59,7 +59,7 @@ notarize() {
 
 # Staple the app before placing it in the DMG, so the copied app has its own
 # offline ticket. Notarize the final disk image separately after packaging.
-archive="$logs/LunaForm-notarization.zip"
+archive="$logs/LunarForm-notarization.zip"
 ditto -c -k --keepParent "$app" "$archive"
 notarize "$archive" app
 xcrun stapler staple "$app"

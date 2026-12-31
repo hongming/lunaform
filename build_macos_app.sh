@@ -22,4 +22,4 @@ fi
 
 print "Built: $project_dir/dist/月面模型.app"
 print "Optional DMG command:"
-print "hdiutil create -volname '月面模型' -srcfolder 'dist/月面模型.app' -ov -format UDZO 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'"
+print "hdiutil create -volname '月面模型' -srcfolder 'dist/月面模型.app' -ov -format UDZO 'dist/LunarForm_3.0.0_Preview31_arm64.dmg'"

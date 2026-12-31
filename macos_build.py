@@ -6,7 +6,7 @@ import runpy
 import time
 from pathlib import Path
 
-LOG = logging.getLogger("LunaForm.signing")
+LOG = logging.getLogger("LunarForm.signing")
 TIMESTAMP_ERRORS = (
     "a timestamp was expected but was not found",
     "timestamp service is not available",

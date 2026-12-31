@@ -10,7 +10,7 @@ class I18nTests(unittest.TestCase):
     def test_chinese_is_default_and_switch_labels_are_always_bilingual(self):
         self.assertEqual(DEFAULTS["language"], "zh")
         self.assertEqual(tr("zh", "app_name"), "月面模型")
-        self.assertEqual(tr("en", "app_name"), "LunaForm")
+        self.assertEqual(tr("en", "app_name"), "LunarForm")
         self.assertEqual(tr("zh", "chinese"), "中文")
         self.assertEqual(tr("en", "chinese"), "中文")
         self.assertEqual(tr("zh", "english"), "English")

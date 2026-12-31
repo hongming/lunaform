@@ -219,7 +219,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# LunaForm local data, build outputs, and signing secrets
+# LunarForm local data, build outputs, and signing secrets
 .DS_Store
 .venv-gui/
 .venv*/

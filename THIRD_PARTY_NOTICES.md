@@ -1,6 +1,6 @@
 # Third-Party Notices / 第三方许可证声明
 
-LunaForm 自有源码采用仓库根目录的 [MIT License](LICENSE)。依赖包、其二进制组件、数据和用户导入素材保留各自许可，不因本项目使用 MIT 而改为 MIT。
+LunarForm 自有源码采用仓库根目录的 [MIT License](LICENSE)。依赖包、其二进制组件、数据和用户导入素材保留各自许可，不因本项目使用 MIT 而改为 MIT。
 
 以下版本对应 `requirements-macos-py313.lock` 所记录的 macOS arm64 / Python 3.13 验证环境。实际安装版本变化时，请以该发行包的许可文本为准。
 

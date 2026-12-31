@@ -83,9 +83,9 @@ app = BUNDLE(
         "CFBundleLocalizations": ["zh-Hans", "zh-Hant", "en"],
         "LSHasLocalizedDisplayName": True,
         "CFBundleShortVersionString": "3.0.0",
-        "CFBundleVersion": "46",
+        "CFBundleVersion": "47",
         "LSMinimumSystemVersion": "14.0",
         "NSHighResolutionCapable": True,
-        "NSHumanReadableCopyright": "月面模型 / LunaForm",
+        "NSHumanReadableCopyright": "月面模型 / LunarForm",
     },
 )

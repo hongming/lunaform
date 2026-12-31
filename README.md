@@ -1,18 +1,18 @@
 **中文** | [English](README.en.md)
 
-# 月面模型 · LunaForm
+# 月面模型 · LunarForm
 
-<img src="assets/app-icon-1024.png" alt="月面模型 LunaForm 应用图标" width="120">
+<img src="assets/app-icon-1024.png" alt="月面模型 LunarForm 应用图标" width="120">
 
 **把真实的月球地形数据，变成可以拿在手中的模型**
 
 **Turn real lunar terrain data into 3D-printable models**
 
-LunaForm 是一款 macOS 应用，可以在真实的月球高程图上寻找环形山、山脉和月海，选择感兴趣的区域，调整模型尺寸和浮雕高度，生成可供 3D 打印的 STL 文件。地形处理和三维建模都在本机完成。
+LunarForm 是一款 macOS 应用，可以在真实的月球高程图上寻找环形山、山脉和月海，选择感兴趣的区域，调整模型尺寸和浮雕高度，生成可供 3D 打印的 STL 文件。地形处理和三维建模都在本机完成。
 
-**3.0.0 Preview 30 · Build 46** ｜ Apple 芯片（M 系列）Mac ｜ macOS 14 及以上 ｜ 简体中文、English
+**3.0.0 Preview 31 · Build 47** ｜ Apple 芯片（M 系列）Mac ｜ macOS 14 及以上 ｜ 简体中文、English
 
-**[下载 macOS 安装包](https://github.com/hongming/lunaform/releases/download/v3.0.0-preview30/LunaForm_3.0.0_Preview30_arm64.dmg)** · [全部版本](https://github.com/hongming/lunaform/releases) · [哥白尼示例 DEM · 1.4 MB](docs/examples/copernicus.tif) · [成品 STL · 19 MB](docs/examples/copernicus.stl) · [快速上手](#快速上手) · [反馈问题](https://github.com/hongming/lunaform/issues)
+**[下载 macOS 安装包](https://github.com/hongming/lunarform/releases/download/v3.0.0-preview31/LunarForm_3.0.0_Preview31_arm64.dmg)** · [全部版本](https://github.com/hongming/lunarform/releases) · [哥白尼示例 DEM · 1.4 MB](docs/examples/copernicus.tif) · [成品 STL · 19 MB](docs/examples/copernicus.stl) · [快速上手](#快速上手) · [反馈问题](https://github.com/hongming/lunarform/issues)
 
 ## 月面模型打印实拍
 
@@ -29,28 +29,28 @@ LunaForm 是一款 macOS 应用，可以在真实的月球高程图上寻找环�
 
 ## 快速上手
 
-1. **安装应用。** [下载 Preview 30 安装包](https://github.com/hongming/lunaform/releases/download/v3.0.0-preview30/LunaForm_3.0.0_Preview30_arm64.dmg)，双击打开，将「月面模型」拖进「应用程序」，从那里启动。无需安装 Python。
-2. **打开小样例。** 点击 [哥白尼示例 DEM · 1.4 MB](docs/examples/copernicus.tif)，在 GitHub 文件页选择 **Download raw file**，用 LunaForm 打开下载的 `.tif`。环形山就在画面中央附近，第一次体验可以跳过约 8 GB 的全球地图。
+1. **安装应用。** [下载 Preview 31 安装包](https://github.com/hongming/lunarform/releases/download/v3.0.0-preview31/LunarForm_3.0.0_Preview31_arm64.dmg)，双击打开，将「月面模型」拖进「应用程序」，从那里启动。无需安装 Python。
+2. **打开小样例。** 点击 [哥白尼示例 DEM · 1.4 MB](docs/examples/copernicus.tif)，在 GitHub 文件页选择 **Download raw file**，用 LunarForm 打开下载的 `.tif`。环形山就在画面中央附近，第一次体验可以跳过约 8 GB 的全球地图。
 3. **生成第一个模型。** 用正方形框住环形山，先保留默认设计参数，生成模型。进入「预览与保存」后，点击「保存 STL 文件…」。[继续查看切片和打印步骤](#5-切片与打印)。
 
 **只想试试切片？** 打开[哥白尼成品 STL（19 MB）](docs/examples/copernicus.stl)，选择 **Download raw file**。这个模型带浮雕 Logo，宽 208.5 毫米，打印前请确认平台放得下；它对应的建模参数和检查结果见[下方记录](#这次建模的记录)。
 
 <details>
-<summary>如何校验 Preview 30 安装包？</summary>
+<summary>如何校验 Preview 31 安装包？</summary>
 
-以下校验值仅适用于已通过 Apple 公证的 `LunaForm_3.0.0_Preview30_arm64.dmg`（约 170 MB）。
+以下校验值仅适用于已通过 Apple 公证的 `LunarForm_3.0.0_Preview31_arm64.dmg`（约 170 MB）。
 
 打开「终端」，输入 `shasum -a 256`，再输入一个空格。把下载的 DMG 文件拖进终端窗口，按回车。结果开头的一串字符应与下面的 SHA-256 校验值完全一致。
 
 ```text
-08f7b6b8f47416449d4907c26729c8f3e2ecc155cf01ee3350e3b18d81ca36c9
+62550f0d76d42fd35e70518ce5c5153d5c20e0c67688baa8099d2bab1183d64e
 ```
 
 如果结果不同，请先不要安装，回到项目的 Releases 页面重新下载。
 
 </details>
 
-## 为什么做 LunaForm
+## 为什么做 LunarForm
 
 把一座直径近百公里的环形山缩到手掌大小，还能用指尖摸出坑缘吗？
 
@@ -79,7 +79,7 @@ LunaForm 是一款 macOS 应用，可以在真实的月球高程图上寻找环�
 
 在「选择月面」中勾选「显示地貌标注」，地形底图上会叠加月面地名，以及月海、山脉、月溪等地貌的真实轮廓。
 
-![LunaForm 月面地图上的中文地名、地貌轮廓和哥白尼环形山选区](docs/screenshots/2026-12-31-landform-labels-zh.png)
+![LunarForm 月面地图上的中文地名、地貌轮廓和哥白尼环形山选区](docs/screenshots/2026-12-31-landform-labels-zh.png)
 
 *蓝框圈出哥白尼环形山。右侧可以调整标注密度、筛选地貌类别或搜索地名。*
 
@@ -118,7 +118,7 @@ LunaForm 是一款 macOS 应用，可以在真实的月球高程图上寻找环�
 
 ### 3. 生成模型
 
-确认设置后开始生成。LunaForm 会检查模型尺寸和表面是否封闭，完成后自动进入预览。
+确认设置后开始生成。LunarForm 会检查模型尺寸和表面是否封闭，完成后自动进入预览。
 
 ### 4. 预览与保存
 
@@ -159,7 +159,7 @@ LunaForm 是一款 macOS 应用，可以在真实的月球高程图上寻找环�
 
 ## 数据来源与科学说明
 
-LunaForm 需要记录月面高度的数字高程模型（DEM）。普通月球照片没有这些高度信息，不能直接用来生成模型。想探索示例以外的区域，可以下载 [USGS 月球全球高程图（118 米）](https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m)，也可以从应用欢迎页进入同一下载页面。选择 GeoTIFF 格式的文件（约 8 GB），下载完成后在 LunaForm 中打开这个 `.tif` 文件。保留它，下次换个地方做模型时可以继续用。
+LunarForm 需要记录月面高度的数字高程模型（DEM）。普通月球照片没有这些高度信息，不能直接用来生成模型。想探索示例以外的区域，可以下载 [USGS 月球全球高程图（118 米）](https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m)，也可以从应用欢迎页进入同一下载页面。选择 GeoTIFF 格式的文件（约 8 GB），下载完成后在 LunarForm 中打开这个 `.tif` 文件。保留它，下次换个地方做模型时可以继续用。
 
 - **118 米是采样间距，不等于地形测量精度。** 显示和生成模型时还会对高程重采样，最终细节也取决于网格质量和打印设置。
 - **模型可能经过垂直夸张。** 浮雕高度可以独立调整，同一个区域换一个浮雕高度，山体和坑缘的高度比例也会改变。
@@ -195,9 +195,9 @@ Logo 是可选的。在「设计模型」中点击「选择 Logo PNG…」，导
 
 为了让旋转更流畅，应用会暂时减少显示的细节。停止旋转后画面会恢复。点击「真实预览」可以查看当前角度的完整细节。旋转时的显示效果不会影响保存的 STL 精度。
 
-## LunaForm 如何工作
+## LunarForm 如何工作
 
-LunaForm 负责取景、建模和检查。保存 STL 后，再用切片软件为打印机生成指令。
+LunarForm 负责取景、建模和检查。保存 STL 后，再用切片软件为打印机生成指令。
 
 ```mermaid
 flowchart TD
@@ -231,7 +231,7 @@ flowchart TD
 
 为了减轻打印板的重量，我试过在生成 STL 时直接把模型内部挖空。试打之后，我放弃了这个方案。
 
-现在 LunaForm 生成封闭的外表面、侧壁和底板，内部怎样填充留到切片时决定。这样，同一份 STL 就能在 Bambu Studio 等切片软件里尝试不同的壁厚、填充方式和密度，不必每次都重新建模。
+现在 LunarForm 生成封闭的外表面、侧壁和底板，内部怎样填充留到切片时决定。这样，同一份 STL 就能在 Bambu Studio 等切片软件里尝试不同的壁厚、填充方式和密度，不必每次都重新建模。
 
 相关代码：[局部投影与导出](dem_cropper/raster_service.py) · [底图细节](dem_cropper/terrain_basemap.py) · [三维预览](dem_cropper/stl_viewer.py) · [地形网格与 Logo](dem_to_hollow_stl_v7.py) · [STL 检查](dem_cropper/stl_validation.py)
 
@@ -248,10 +248,11 @@ flowchart TD
 | 8 月 12–16 日 | 将取景、设计、建模与预览整合为独立的 macOS 应用，16 日分享了早期界面。 |
 | 8 月 17 日 | 拍下本文开头的木框月面浮雕。 |
 | 10 月 19–21 日 | 制作虹湾、哥白尼和静海模型，选用哥白尼作为入门示例。 |
-| 10 月 22–23 日 | 新增三种选区形状和旋转取景，应用定名为 LunaForm，完成签名与 Apple 公证。 |
+| 10 月 22–23 日 | 新增三种选区形状和旋转取景，应用定名为 LunarForm，完成签名与 Apple 公证。 |
 | 12 月 27 日 | 在夜语星趴（Night Whisper Star Party）与天文同好分享月面打印板。 |
 | 12 月 30 日 | 使用 Tsukikage 数据实现地貌标注、中英文搜索和选区摘要。 |
-| 12 月 31 日 | 发布 [Preview 30](https://github.com/hongming/lunaform/releases/tag/v3.0.0-preview30)，提供已公证的安装包、示例文件和中英文文档。 |
+| 12 月 31 日 | 发布 [Preview 30](https://github.com/hongming/lunarform/releases/tag/v3.0.0-preview30)，提供已公证的安装包、示例文件和中英文文档。 |
+| 12 月 31 日 | 英文品牌统一为 LunarForm，发布 [Preview 31](https://github.com/hongming/lunarform/releases/tag/v3.0.0-preview31)。 |
 
 ## 特别感谢 Tsukikage
 
@@ -259,7 +260,7 @@ flowchart TD
 
 月面地名的基础资料来自国际天文学联合会（IAU）的行星命名录，由美国地质调查局（USGS）维护。模型的地形高度来自你打开的高程图。
 
-2026 年 12 月 30 日，我借助 AI 编程工具将这些数据接入 LunaForm，用于在高程图上定位地貌、按名称搜索和列出选区内的主要地貌。
+2026 年 12 月 30 日，我借助 AI 编程工具将这些数据接入 LunarForm，用于在高程图上定位地貌、按名称搜索和列出选区内的主要地貌。
 
 [标注数据清单](dem_cropper/lunar_data/README.md) · [Tsukikage MIT 许可](dem_cropper/lunar_data/LICENSE-Tsukikage.txt) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
@@ -267,10 +268,10 @@ flowchart TD
 
 我是褚红明（Hongming Chu），一名业余天文爱好者。
 
-我负责确定 LunaForm 的方向、提出需求、动手试打和验收每个版本。OpenAI Codex 和 Claude Code 承担了大部分代码编写和技术实现工作。
+我负责确定 LunarForm 的方向、提出需求、动手试打和验收每个版本。OpenAI Codex 和 Claude Code 承担了大部分代码编写和技术实现工作。
 
 当然，Apple Developer Program 的年费也是我付的。🙂
 
 [StellarTalk](https://www.stellartalk.space) · [GitHub](https://github.com/hongming)
 
-欢迎[分享打印作品或反馈问题](https://github.com/hongming/lunaform/issues)，或发邮件到 [hongming@gmail.com](mailto:hongming@gmail.com)。[开发指南与版本记录](DEVELOPMENT.md) · [Preview 30 发布说明](RELEASE_PREVIEW_30.md)
+欢迎[分享打印作品或反馈问题](https://github.com/hongming/lunarform/issues)，或发邮件到 [hongming@gmail.com](mailto:hongming@gmail.com)。[开发指南与版本记录](DEVELOPMENT.md) · [Preview 31 发布说明](RELEASE_PREVIEW_31.md)

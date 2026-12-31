@@ -6,8 +6,8 @@
 
 向 GitHub Release 上传：
 
-- `LunaForm_<version>_arm64.dmg`：正式签名并公证的安装包；
-- `LunaForm_<version>_arm64.dmg.sha256`：与最终 DMG 匹配的校验文件；
+- `LunarForm_<version>_arm64.dmg`：正式签名并公证的安装包；
+- `LunarForm_<version>_arm64.dmg.sha256`：与最终 DMG 匹配的校验文件；
 - 发布说明：变更、系统要求（当前 macOS 14+ / Apple Silicon）、签名公证状态、已知限制，以及第三方许可证链接。
 
 GitHub 会按标签提供源码下载，不需要把 App 文件夹提交进源码仓库。可额外附上许可证文本归档。如需单独分发 `.app`，应先验证其公证票据，再使用 `ditto -c -k --keepParent` 创建 ZIP，以保留 macOS 元数据。
@@ -39,7 +39,7 @@ security find-identity -v -p codesigning
 在 Apple 账户生成 App 专用密码，然后通过安全提示存入钥匙串：
 
 ```sh
-xcrun notarytool store-credentials 'LunaForm-Notary' \
+xcrun notarytool store-credentials 'LunarForm-Notary' \
   --apple-id 'YOUR_APPLE_ACCOUNT_EMAIL' \
   --team-id 'YOUR_TEAM_ID'
 ```
@@ -52,7 +52,7 @@ xcrun notarytool store-credentials 'LunaForm-Notary' \
 
 ```sh
 DEVELOPER_ID_APPLICATION='Developer ID Application: YOUR_NAME (YOUR_TEAM_ID)' \
-NOTARYTOOL_PROFILE='LunaForm-Notary' \
+NOTARYTOOL_PROFILE='LunarForm-Notary' \
 ./release_macos.sh
 ```
 
@@ -67,8 +67,8 @@ NOTARYTOOL_PROFILE='LunaForm-Notary' \
 Apple 公证可能长时间保持 `In Progress`。通过保存的提交 ID 查询，不要直接重建并重复上传：
 
 ```sh
-xcrun notarytool history --keychain-profile 'LunaForm-Notary'
-xcrun notarytool info 'SUBMISSION_ID' --keychain-profile 'LunaForm-Notary'
+xcrun notarytool history --keychain-profile 'LunarForm-Notary'
+xcrun notarytool info 'SUBMISSION_ID' --keychain-profile 'LunarForm-Notary'
 ```
 
 `Accepted` 表示通过；`Invalid` 时读取对应日志。若已经 Accepted，仅下载诊断日志失败，不应重新提交产物；当前脚本将此情况作为警告。
@@ -76,17 +76,17 @@ xcrun notarytool info 'SUBMISSION_ID' --keychain-profile 'LunaForm-Notary'
 若脚本在 DMG 已被接受后中断，可针对已有且未被修改的产物补做：
 
 ```sh
-xcrun stapler staple 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'
-xcrun stapler validate 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'
-spctl --assess --type open --context context:primary-signature --verbose=2 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'
-hdiutil verify 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'
+xcrun stapler staple 'dist/LunarForm_3.0.0_Preview31_arm64.dmg'
+xcrun stapler validate 'dist/LunarForm_3.0.0_Preview31_arm64.dmg'
+spctl --assess --type open --context context:primary-signature --verbose=2 'dist/LunarForm_3.0.0_Preview31_arm64.dmg'
+hdiutil verify 'dist/LunarForm_3.0.0_Preview31_arm64.dmg'
 ```
 
 最后生成与分发文件同名的校验文件（版本变化时替换文件名）：
 
 ```sh
 cd dist
-shasum -a 256 LunaForm_3.0.0_Preview30_arm64.dmg > LunaForm_3.0.0_Preview30_arm64.dmg.sha256
+shasum -a 256 LunarForm_3.0.0_Preview31_arm64.dmg > LunarForm_3.0.0_Preview31_arm64.dmg.sha256
 ```
 
 不要在正式签名之后修改 App 内部文件。重新构建或改变资源后，需要重新走签名与公证流程。在无开发环境的另一台 Mac 上从下载的 DMG 安装并测试，再对外发布。

@@ -1,18 +1,18 @@
 [中文](README.md) | **English**
 
-# LunaForm · 月面模型
+# LunarForm · 月面模型
 
-<img src="assets/app-icon-1024.png" alt="LunaForm app icon" width="120">
+<img src="assets/app-icon-1024.png" alt="LunarForm app icon" width="120">
 
 **Turn real lunar terrain data into 3D-printable models**
 
 **把真实的月球地形数据，变成可以拿在手中的模型**
 
-LunaForm is a macOS app for exploring real lunar elevation data. Find a crater, mountain range, or mare, choose the area you want, set the model size and relief height, and generate an STL ready for 3D printing. Terrain processing and modeling run locally on your Mac.
+LunarForm is a macOS app for exploring real lunar elevation data. Find a crater, mountain range, or mare, choose the area you want, set the model size and relief height, and generate an STL ready for 3D printing. Terrain processing and modeling run locally on your Mac.
 
-**3.0.0 Preview 30 · Build 46** | Apple silicon (M-series) | macOS 14 or later | English and Simplified Chinese
+**3.0.0 Preview 31 · Build 47** | Apple silicon (M-series) | macOS 14 or later | English and Simplified Chinese
 
-**[Download for macOS](https://github.com/hongming/lunaform/releases/download/v3.0.0-preview30/LunaForm_3.0.0_Preview30_arm64.dmg)** · [All releases](https://github.com/hongming/lunaform/releases) · [Copernicus sample DEM · 1.4 MB](docs/examples/copernicus.tif) · [Finished STL · 19 MB](docs/examples/copernicus.stl) · [Quick start](#quick-start) · [Report an issue](https://github.com/hongming/lunaform/issues)
+**[Download for macOS](https://github.com/hongming/lunarform/releases/download/v3.0.0-preview31/LunarForm_3.0.0_Preview31_arm64.dmg)** · [All releases](https://github.com/hongming/lunarform/releases) · [Copernicus sample DEM · 1.4 MB](docs/examples/copernicus.tif) · [Finished STL · 19 MB](docs/examples/copernicus.stl) · [Quick start](#quick-start) · [Report an issue](https://github.com/hongming/lunarform/issues)
 
 ## Lunar models in print
 
@@ -29,28 +29,28 @@ We usually look at the Moon through a telescope. This time, we could hold a litt
 
 ## Quick start
 
-1. **Install LunaForm.** [Download the Preview 30 DMG](https://github.com/hongming/lunaform/releases/download/v3.0.0-preview30/LunaForm_3.0.0_Preview30_arm64.dmg), open it, and drag LunaForm into **Applications**. Launch it from there. No Python installation is needed.
-2. **Open a small sample.** Open [Copernicus sample DEM · 1.4 MB](docs/examples/copernicus.tif) via **Download raw file** on GitHub, then open the downloaded file in LunaForm. The crater sits near the center, so you can skip the 8 GB global map for now.
+1. **Install LunarForm.** [Download the Preview 31 DMG](https://github.com/hongming/lunarform/releases/download/v3.0.0-preview31/LunarForm_3.0.0_Preview31_arm64.dmg), open it, and drag LunarForm into **Applications**. Launch it from there. No Python installation is needed.
+2. **Open a small sample.** Open [Copernicus sample DEM · 1.4 MB](docs/examples/copernicus.tif) via **Download raw file** on GitHub, then open the downloaded file in LunarForm. The crater sits near the center, so you can skip the 8 GB global map for now.
 3. **Make your first model.** Draw a square around the crater, keep the default design settings and generate the model. In **Preview & Save**, click **Save STL Files…**. [Continue to slicing and printing](#5-slice-and-print).
 
 **Just want to try slicing?** [Download the finished Copernicus STL (19 MB)](docs/examples/copernicus.stl) using **Download raw file**. It includes a raised logo and measures 208.5 mm across. Check your build plate size before printing. Its parameters and checks are listed [below](#the-model-in-this-example).
 
 <details>
-<summary>Verify the Preview 30 installer</summary>
+<summary>Verify the Preview 31 installer</summary>
 
-This checksum applies only to the Apple-notarized `LunaForm_3.0.0_Preview30_arm64.dmg` (about 170 MB).
+This checksum applies only to the Apple-notarized `LunarForm_3.0.0_Preview31_arm64.dmg` (about 170 MB).
 
 Open Terminal, type `shasum -a 256` followed by a space, then drag the DMG into the Terminal window and press Return. The first string in the output should match this SHA-256 checksum exactly.
 
 ```text
-08f7b6b8f47416449d4907c26729c8f3e2ecc155cf01ee3350e3b18d81ca36c9
+62550f0d76d42fd35e70518ce5c5153d5c20e0c67688baa8099d2bab1183d64e
 ```
 
 If it differs, skip installation and download the DMG again from the project's Releases page.
 
 </details>
 
-## Why LunaForm?
+## Why LunarForm?
 
 If you shrink a crater nearly 100 km across to fit in your palm, can you still feel the rim?
 
@@ -79,13 +79,13 @@ Over several rounds of test prints, a Python script grew into a standalone Mac a
 
 Enable **Show landform labels** in the selection view to overlay lunar place names and true outlines of maria, mountain ranges, rilles, and other features on the terrain map.
 
-![LunaForm lunar map with Chinese labels, landform outlines, and a selection around Copernicus crater](docs/screenshots/2026-12-31-landform-labels-zh.png)
+![LunarForm lunar map with Chinese labels, landform outlines, and a selection around Copernicus crater](docs/screenshots/2026-12-31-landform-labels-zh.png)
 
 *The blue square frames Copernicus crater. In the sidebar, you can adjust label density, filter features by type, or search by name. Chinese interface shown.*
 
 - **Search in English or Chinese.** Enter a full name, a prefix, or another name for the same feature—try “Copernicus”, “哥白尼”, “Mare Imbrium”, or “雨海”. Click a result and the map centers on it and highlights the target.
 - **See where features extend.** Hover over a label to see the name, type, diameter, and lunar coordinates.
-- **Choose how much to show.** Switch between **Compact**, **Standard**, and **Detailed**, filter by landform class, or hide and abbreviate satellite craters. LunaForm remembers your choices.
+- **Choose how much to show.** Switch between **Compact**, **Standard**, and **Detailed**, filter by landform class, or hide and abbreviate satellite craters. LunarForm remembers your choices.
 
 **Labels and outlines appear only on the map.** They stay off your printed model and out of any GeoTIFF you export to keep the selected elevation data.
 
@@ -118,7 +118,7 @@ Set the finished width, then adjust the relief height and base thickness. If the
 
 ### 3. Generate
 
-Review your settings and generate the model. LunaForm checks the dimensions and verifies that the surface is watertight, then opens the preview.
+Review your settings and generate the model. LunarForm checks the dimensions and verifies that the surface is watertight, then opens the preview.
 
 ### 4. Preview & Save
 
@@ -159,14 +159,14 @@ These figures come from a saved build report. Changing the selection, logo, mesh
 
 ## Elevation data and scale
 
-LunaForm needs a digital elevation model (DEM), a map that records terrain height at each location. An ordinary photo of the Moon has no height information and cannot replace one. To explore beyond the sample, download the [USGS LRO LOLA global lunar DEM at 118 m resolution](https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m), also linked from LunaForm’s welcome window. Choose the GeoTIFF (about 8 GB) and open the `.tif` in LunaForm; keep it for later projects.
+LunarForm needs a digital elevation model (DEM), a map that records terrain height at each location. An ordinary photo of the Moon has no height information and cannot replace one. To explore beyond the sample, download the [USGS LRO LOLA global lunar DEM at 118 m resolution](https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m), also linked from LunarForm’s welcome window. Choose the GeoTIFF (about 8 GB) and open the `.tif` in LunarForm; keep it for later projects.
 
 - **118 m is sample spacing, not measurement accuracy.** Display and model generation resample the elevations, and final detail also depends on mesh quality and print settings.
 - **Models may be vertically exaggerated.** Relief height is independent, so changing it changes the ratio between horizontal and vertical scale.
 
 ## Logo file requirements
 
-A logo is optional. Click **Choose Logo PNG…** in **Design**, then adjust its position, size, and angle. LunaForm traces the outline and raises it from the surface; color and brightness do not change the relief height. **An opaque design with clean edges on a transparent background gives the most predictable results.**
+A logo is optional. Click **Choose Logo PNG…** in **Design**, then adjust its position, size, and angle. LunarForm traces the outline and raises it from the surface; color and brightness do not change the relief height. **An opaque design with clean edges on a transparent background gives the most predictable results.**
 
 <details>
 <summary>PNG preparation, common issues, and the interchangeable insert</summary>
@@ -179,7 +179,7 @@ A logo is optional. Click **Choose Logo PNG…** in **Design**, then adjust its 
 | Fine lines and holes | Interior cutouts are supported. The default filter may remove fragments or holes smaller than 20 square pixels. Avoid broken lines, stray pixels, and connections only one pixel wide. |
 | Placement | Keep the entire logo and insert inside the model. Allow extra clearance near circular and hexagonal edges. If the logo floats above the surface, move it, shrink it, or try **Follow terrain**. |
 
-**Why does my logo appear as a solid rectangle?** If the PNG has an alpha channel but every pixel is opaque, LunaForm traces the entire image. Remove the background and export again. Painting it white leaves it opaque. For RGB or grayscale PNGs without an alpha channel, LunaForm estimates the background from the top-left pixel.
+**Why does my logo appear as a solid rectangle?** If the PNG has an alpha channel but every pixel is opaque, LunarForm traces the entire image. Remove the background and export again. Painting it white leaves it opaque. For RGB or grayscale PNGs without an alpha channel, LunarForm estimates the background from the top-left pixel.
 
 **Want to print the logo separately?** Enable **Create interchangeable Logo module (pocket + insert)** to leave a recess in the base model. Keep the matching file ending in `_logo_insert.stl`. Zoom in on the sliced layers to check that your nozzle can reproduce fine lines and small holes.
 
@@ -193,11 +193,11 @@ Choose **About → Show Welcome Window…** to reopen the download link.
 
 **Why does the model look rough while I rotate it?**
 
-LunaForm temporarily reduces detail to keep rotation smooth. More detail returns when you stop. Click **Full-resolution Preview** to inspect the current view at full detail. The saved STL retains its full resolution.
+LunarForm temporarily reduces detail to keep rotation smooth. More detail returns when you stop. Click **Full-resolution Preview** to inspect the current view at full detail. The saved STL retains its full resolution.
 
-## How LunaForm works
+## How LunarForm works
 
-LunaForm builds and checks an STL model from your selection. Your slicer then converts the STL into instructions for your printer.
+LunarForm builds and checks an STL model from your selection. Your slicer then converts the STL into instructions for your printer.
 
 ```mermaid
 flowchart TD
@@ -215,7 +215,7 @@ flowchart TD
 <details>
 <summary>Loading large maps, projecting terrain, building reliefs, and checking STL files</summary>
 
-| Problem | How LunaForm handles it |
+| Problem | How LunarForm handles it |
 | --- | --- |
 | The global elevation map is about 8 GB with over 4.2 billion samples (92,160 × 46,080) | It renders an overview first; when you zoom, it reads only the current view from the original TIFF at 1, 2, 4…× subsampling, caps each detail image at 1,536 pixels per side, and keeps the four most recent views. Display shading never affects exported elevations. |
 | Cropping in latitude and longitude changes the shape of features | It reprojects the source elevations once into a rotated local grid using a stereographic projection centered on the selection. All four shapes are defined in model millimeters. |
@@ -231,7 +231,7 @@ Some trade-offs: a local projection reduces scale distortion inside the selectio
 
 I tried hollowing out the model while generating the STL to make the prints lighter. After testing the design, I dropped it.
 
-LunaForm now builds a closed mesh from the terrain, side walls, and base. The slicer determines what goes inside. With the same STL, I can try different wall thicknesses, infill patterns, and densities in Bambu Studio or another slicer without rebuilding the model.
+LunarForm now builds a closed mesh from the terrain, side walls, and base. The slicer determines what goes inside. With the same STL, I can try different wall thicknesses, infill patterns, and densities in Bambu Studio or another slicer without rebuilding the model.
 
 Source files: [local projection and export](dem_cropper/raster_service.py) · [map detail](dem_cropper/terrain_basemap.py) · [3D preview](dem_cropper/stl_viewer.py) · [terrain mesh and logo](dem_to_hollow_stl_v7.py) · [STL checks](dem_cropper/stl_validation.py)
 
@@ -248,10 +248,11 @@ Source files: [local projection and export](dem_cropper/raster_service.py) · [m
 | August 12–16 | Built a standalone Mac app for selection, design, generation, and preview. Shared the early interface on August 16. |
 | August 17 | Photographed the framed lunar relief shown above. |
 | October 19–21 | Modeled Sinus Iridum, Copernicus, and Mare Tranquillitatis. Copernicus became the starter example. |
-| October 22–23 | Added three selection shapes and rotation, named the app LunaForm, and completed signing and Apple notarization. |
+| October 22–23 | Added three selection shapes and rotation, named the app LunarForm, and completed signing and Apple notarization. |
 | December 27 | Shared lunar prints with fellow observers at the Night Whisper Star Party. |
 | December 30 | Used Tsukikage data to add landform labels, bilingual search, and selection summaries. |
-| December 31 | Released [Preview 30](https://github.com/hongming/lunaform/releases/tag/v3.0.0-preview30) with a notarized installer, sample files, and documentation in Chinese and English. |
+| December 31 | Released [Preview 30](https://github.com/hongming/lunarform/releases/tag/v3.0.0-preview30) with a notarized installer, sample files, and documentation in Chinese and English. |
+| December 31 | Unified the English brand as LunarForm and released [Preview 31](https://github.com/hongming/lunarform/releases/tag/v3.0.0-preview31). |
 
 ## Special thanks to Tsukikage
 
@@ -259,7 +260,7 @@ The annotated map in [Tsukikage by 10deg](https://github.com/10deg/tsukikage) in
 
 The underlying names come from the International Astronomical Union’s Gazetteer of Planetary Nomenclature, maintained by the US Geological Survey. Your DEM supplies the terrain elevations.
 
-On December 30, 2026, I used AI coding tools to integrate these data into LunaForm for map labels, name searches, and lists of features inside a selection.
+On December 30, 2026, I used AI coding tools to integrate these data into LunarForm for map labels, name searches, and lists of features inside a selection.
 
 [Dataset inventory (Chinese)](dem_cropper/lunar_data/README.md) · [Tsukikage MIT license](dem_cropper/lunar_data/LICENSE-Tsukikage.txt) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -267,10 +268,10 @@ On December 30, 2026, I used AI coding tools to integrate these data into LunaFo
 
 I’m Hongming Chu, an amateur astronomer.
 
-I set the direction for LunaForm, define what it needs to do, make test prints, and sign off on each release. OpenAI Codex and Claude Code write most of the code and handle much of the technical implementation.
+I set the direction for LunarForm, define what it needs to do, make test prints, and sign off on each release. OpenAI Codex and Claude Code write most of the code and handle much of the technical implementation.
 
 And yes, I pay the Apple Developer Program membership fee every year, too. 🙂
 
 [StellarTalk](https://www.stellartalk.space) · [GitHub](https://github.com/hongming)
 
-[Share a print or report an issue](https://github.com/hongming/lunaform/issues), or email [hongming@gmail.com](mailto:hongming@gmail.com). [Development guide and release history](DEVELOPMENT.md) · [Preview 30 release notes (Chinese)](RELEASE_PREVIEW_30.md)
+[Share a print or report an issue](https://github.com/hongming/lunarform/issues), or email [hongming@gmail.com](mailto:hongming@gmail.com). [Development guide and release history](DEVELOPMENT.md) · [Preview 31 release notes (Chinese)](RELEASE_PREVIEW_31.md)

@@ -354,7 +354,7 @@ TEXT = {
         "source_dem": "Lunar data", "projection_ready": "Projection correction enabled", "terrain_complete": "Terrain data complete",
         "map_controls_hint": "Two-finger scroll or wheel to zoom\nChoose Pan, then click and drag\nChoose Select to draw a region\nShortcut: Space-drag on focused canvas, or right-drag",
         "export_selection_title": "Export Selection as GeoTIFF",
-        "welcome_title": "Welcome to LunaForm",
+        "welcome_title": "Welcome to LunarForm",
         "welcome_intro": TAGLINE_EN,
         "welcome_steps": "From lunar surface to model in four steps",
         "welcome_flow_intro": "No complex GIS or modeling tools to learn.",

@@ -1,4 +1,4 @@
-# LunaForm 开发指南与版本记录
+# LunarForm 开发指南与版本记录
 
 [返回用户指南](README.md)
 
@@ -21,11 +21,11 @@ python run_dem_cropper.py
 
 ## 当前状态
 
-- 当前测试版本：**3.0.0 Preview 30（Build 46）**
+- 当前测试版本：**3.0.0 Preview 31（Build 47）**
 - 运行平台：macOS Apple Silicon（arm64）
 - 默认语言：简体中文，可切换为 English
 - 自动化测试：138 项（另有 18 项依赖桌面会话的 GUI 测试和 12 项子测试）
-- App 和 DMG 均已签名并通过 Apple 公证（`dist/LunaForm_3.0.0_Preview30_arm64.dmg`）
+- App 和 DMG 均已签名并通过 Apple 公证（`dist/LunarForm_3.0.0_Preview31_arm64.dmg`）
 
 首次启动会显示双语欢迎页，其中包含四步流程、隐私说明和 USGS LRO LOLA 全球 DEM 获取入口。“启动时显示此欢迎页”默认勾选；取消后可随时通过“关于 → 显示欢迎页…”重新打开。
 
@@ -68,10 +68,10 @@ python -m pytest -q
 ./build_macos_app.sh
 
 # 生成可本地安装的 DMG（测试签名，未公证）
-./package_macos_dmg.sh 'dist/月面模型.app' 'dist/LunaForm_3.0.0_Preview30_arm64.dmg'
+./package_macos_dmg.sh 'dist/月面模型.app' 'dist/LunarForm_3.0.0_Preview31_arm64.dmg'
 ```
 
-构建结果位于本目录的 `dist/`。`docs/RELEASING.md` 与 `SIGNING_LUNAFORM.md` 说明 Developer ID 签名、Apple 公证和正式 DMG 发布流程。`release_macos.sh` 需要维护者自己的 `Developer ID Application` 证书和 `notarytool` 凭据；其他开发者可先用 `build_macos_app.sh` 和 `package_macos_dmg.sh` 验证本地构建。
+构建结果位于本目录的 `dist/`。`docs/RELEASING.md` 与 `SIGNING_LUNARFORM.md` 说明 Developer ID 签名、Apple 公证和正式 DMG 发布流程。`release_macos.sh` 需要维护者自己的 `Developer ID Application` 证书和 `notarytool` 凭据；其他开发者可先用 `build_macos_app.sh` 和 `package_macos_dmg.sh` 验证本地构建。
 
 ## 工程结构
 
@@ -142,9 +142,9 @@ python -m pytest -q
 
 ### Preview 29 品牌名称与简介（2026-10-23）
 
-英文名称统一为 LunaForm，中文仍为“月面模型”。欢迎页和关于页采用统一的一句话简介。macOS 包含中英文显示名称本地化，DMG 英文文件名使用 LunaForm。应用文件名、Bundle ID 和偏好存储位置沿用现有配置。
+英文名称统一为 LunarForm，中文仍为“月面模型”。欢迎页和关于页采用统一的一句话简介。macOS 包含中英文显示名称本地化，DMG 英文文件名使用 LunarForm。应用文件名、Bundle ID 和偏好存储位置沿用现有配置。
 
-正式签名与公证操作见 [SIGNING_LUNAFORM.md](SIGNING_LUNAFORM.md)。发布脚本会在重建前检查 Developer ID Application 证书和公证凭据，并为 App 与 DMG 附加公证票据。
+正式签名与公证操作见 [SIGNING_LUNARFORM.md](SIGNING_LUNARFORM.md)。发布脚本会在重建前检查 Developer ID Application 证书和公证凭据，并为 App 与 DMG 附加公证票据。
 
 ### Preview 30 地貌标注、轮廓与搜索（2026-12-30）
 
@@ -153,4 +153,11 @@ python -m pytest -q
 - 提供简洁（32）/标准（64）/详尽（128）三档密度、按类别筛选、卫星坑显示与简写选项，并自动平衡各类别标注数量；偏好设置会记住上次选择。
 - 搜索框可按中文或英文名称（含前缀与别名）检索地貌，选择结果后视图自动居中并高亮目标；鼠标悬停显示名称、类别、直径和月面坐标；“详细信息”中列出当前选区内的主要地貌。
 - 修复 macOS 中文输入法与粘贴不触发搜索的问题，搜索结果超出侧栏时自动滚动到可见位置。
-- `dist/月面模型.app` 与 `dist/LunaForm_3.0.0_Preview30_arm64.dmg` 已使用 Developer ID Application 签名，均已通过 Apple 公证并附加票据。最终 DMG 已通过 `stapler validate`、Gatekeeper 和 `hdiutil verify` 检查。
+- 开发构建与最终 DMG 已使用 Developer ID Application 签名，均已通过 Apple 公证并附加票据。最终 DMG 已通过 `stapler validate`、Gatekeeper 和 `hdiutil verify` 检查。
+
+### Preview 31 统一英文品牌 LunarForm（2026-12-31）
+
+- 英文应用名称、欢迎页与关于页、macOS 本地化显示名、PyInstaller 签名日志、安装包说明和文档统一为 LunarForm。
+- GitHub 仓库与文档链接统一为 https://github.com/hongming/lunarform。
+- 中文名称仍为“月面模型”，应用文件名、Bundle ID 和偏好存储位置保持不变，已有用户设置不受影响。
+- 版本升至 `3.0.0 Preview 31` / Build `47`，重新构建、签名、Apple 公证并发布 DMG 与 SHA-256。

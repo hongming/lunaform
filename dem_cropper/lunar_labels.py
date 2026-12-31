@@ -231,7 +231,7 @@ def _family_for(feature: LunarFeature) -> str:
 
 
 def data_dir() -> Path:
-    override = os.environ.get("LUNAFORM_LUNAR_DATA_DIR")
+    override = os.environ.get("LUNARFORM_LUNAR_DATA_DIR")
     if override:
         return Path(override).expanduser()
     here = Path(__file__).resolve().parent / "lunar_data"
